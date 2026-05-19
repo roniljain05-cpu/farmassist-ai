@@ -67,14 +67,37 @@ useEffect(() => {
 setConfidence((highest.probability * 100).toFixed(2));
 
 try {
+
+  // SAVE TO LOCAL STORAGE
+  const oldScans = JSON.parse(
+    localStorage.getItem("scans") || "[]"
+  );
+
+  oldScans.unshift({
+    image: preview,
+    result: highest.className,
+    confidence: (highest.probability * 100).toFixed(2),
+    date: new Date().toLocaleDateString(),
+  });
+
+  localStorage.setItem(
+    "scans",
+    JSON.stringify(oldScans)
+  );
+
+  // SAVE TO BACKEND
   await api.post("/api/scans", {
     disease: highest.className,
     confidence: highest.probability,
     image_url: preview,
     location: "Karnataka",
   });
+
+  console.log("Scan saved successfully");
+
 } catch (err) {
-  console.log(err);
+
+  console.log("Saving scan failed", err);
 }
     } catch (err) {
       console.log(err);

@@ -84,12 +84,24 @@ export const Route = createRootRoute({
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head><HeadContent /></head>
-      <body>{children}<Scripts /></body>
+      <head>
+        <HeadContent />
+
+        {/* FAVICON */}
+        <link
+          rel="icon"
+          type="image/png"
+          href="/favicon.png"
+        />
+      </head>
+
+      <body>
+        {children}
+        <Scripts />
+      </body>
     </html>
   );
 }
-
 
 
 function RootComponent() {
